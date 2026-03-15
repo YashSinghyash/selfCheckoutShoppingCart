@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory - COPRE</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8f8f8; margin: 0; padding: 0; }
+    .container { max-width: 640px; margin: 30px auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #0001; padding: 24px; }
+    h1 { margin: 0 0 12px 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { padding: 10px; border-bottom: 1px solid #e0e0e0; text-align: left; font-size: 0.95em; }
+    th { background: #f2f2f2; }
+    .total { text-align: right; font-weight: bold; padding-top: 10px; }
+    .note { font-size: 0.9em; color: #666; margin-top: 8px; }
+    a { color: #1565c0; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>COPRE Inventory</h1>
+    <div class="note">Checkout is not affected by this page; it only shows sold counts.</div>
+    <div id="meta" class="note" style="margin-top:8px;">Updated: --</div>
+    <table>
+      <thead>
+        <tr><th>Product</th><th>Qty Sold</th><th>Price</th><th>Line Total</th></tr>
+      </thead>
+      <tbody id="rows">
+        <tr><td colspan="4">Loading...</td></tr>
+      </tbody>
+    </table>
+    <div class="total" id="total">Total: --</div>
+    <div style="margin-top:12px;"><a href="/frontend/index.html">Back to Billing</a></div>
+  </div>
+  <script>
+    function fmtCurrency(v) { return 'Rs ' + v.toLocaleString(); }
+    function loadInventory() {
+      fetch('http://localhost:8000/inventory')
+        .then(r => r.json())
+        .then(data => {
+          const tbody = document.getElementById('rows');
+          tbody.innerHTML = '';
+          if (!data.items || data.items.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4">No sales yet.</td></tr>';
+          } else {
+            data.items.forEach(item => {
+              const tr = document.createElement('tr');
+              tr.innerHTML = `<td>${item.name}</td><td>${item.qty}</td><td>${fmtCurrency(item.price)}</td><td>${fmtCurrency(item.line_total)}</td>`;
+              tbody.appendChild(tr);
+            });
+          }
+          document.getElementById('total').textContent = 'Total: ' + fmtCurrency(data.total_value || 0);
+          document.getElementById('meta').textContent = 'Updated: ' + (data.updated_at || '--');
+        })
+        .catch(() => {
+          document.getElementById('rows').innerHTML = '<tr><td colspan="4">Failed to load inventory.</td></tr>';
+        });
+    }
+    loadInventory();
+    setInterval(loadInventory, 10000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<head>
+    <title>SmartCart — Payment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-background-primary: #0D0D0F;
+            --color-background-secondary: #18181A;
+            --color-background-tertiary: #242426;
+            --color-background-info: #0C2A4D;
+            --color-background-success: #11331A;
+            --color-background-danger: #4D1A1A;
+            --color-background-warning: #4D3800;
+
+            --color-text-primary: #E5E5E6;
+            --color-text-secondary: #9A9A9E;
+            --color-text-tertiary: #6B6B70;
+            --color-text-info: #85B7EB;
+            --color-text-success: #97C459;
+            --color-text-danger: #F09595;
+            --color-text-warning: #FFD666;
+
+            --color-border-primary: #3C3C3E;
+            --color-border-secondary: #2A2A2C;
+            --color-border-tertiary: #1F1F21;
+            --color-border-info: #378ADD;
+            --color-border-success: #639922;
+            --color-border-danger: #E24B4A;
+            --color-border-warning: #B28A00;
+
+            --border-radius-sm: 4px;
+            --border-radius-md: 6px;
+            --border-radius-lg: 8px;
+        }
+        body {
+            font-family: 'Roboto Mono', monospace;
+            background-color: var(--color-background-secondary);
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+</head>
+<div style="background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:16px;">
+  <div style="background:var(--color-background-primary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);overflow:hidden;">
+    <div style="background:var(--color-background-secondary);padding:12px 16px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between;">
+      <span style="font-size:13px;font-weight:500;color:var(--color-text-primary);">Payment</span>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <div style="width:20px;height:4px;border-radius:2px;background:var(--color-border-info);"></div>
+        <div style="width:20px;height:4px;border-radius:2px;background:var(--color-border-info);"></div>
+        <div style="width:20px;height:4px;border-radius:2px;background:var(--color-border-info);"></div>
+        <span style="font-size:11px;color:var(--color-text-secondary);margin-left:4px;">Step 3 of 3</span>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;">
+      <div style="padding:16px;border-right:0.5px solid var(--color-border-tertiary);">
+        <p style="font-size:11px;color:var(--color-text-secondary);margin:0 0 10px;">Select payment method</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="padding:12px;border-radius:var(--border-radius-md);border:2px solid var(--color-border-info);background:var(--color-background-info);cursor:pointer;display:flex;align-items:center;gap:10px;">
+            <div style="width:32px;height:32px;border-radius:6px;background:var(--color-text-info);display:flex;align-items:center;justify-content:center;">
+              <svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="3" width="14" height="10" rx="2" fill="none" stroke="var(--color-background-info)" stroke-width="1.2"/><line x1="1" y1="6" x2="15" y2="6" stroke="var(--color-background-info)" stroke-width="1.2"/></svg>
+            </div>
+            <div><p style="font-size:12px;font-weight:500;color:var(--color-text-info);margin:0;">UPI / QR Code</p><p style="font-size:11px;color:var(--color-text-info);margin:0;">Scan to pay instantly</p></div>
+          </div>
+          <div style="padding:12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);cursor:pointer;display:flex;align-items:center;gap:10px;">
+            <div style="width:32px;height:32px;border-radius:6px;background:var(--color-background-tertiary);display:flex;align-items:center;justify-content:center;">
+              <svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="3" width="14" height="10" rx="2" fill="none" stroke="var(--color-border-primary)" stroke-width="1.2"/><rect x="1" y="6" width="14" height="3" fill="var(--color-border-tertiary)"/></svg>
+            </div>
+            <div><p style="font-size:12px;font-weight:500;color:var(--color-text-primary);margin:0;">Debit / Credit card</p><p style="font-size:11px;color:var(--color-text-secondary);margin:0;">Tap or insert card</p></div>
+          </div>
+          <div style="padding:12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);cursor:pointer;display:flex;align-items:center;gap:10px;">
+            <div style="width:32px;height:32px;border-radius:6px;background:var(--color-background-tertiary);display:flex;align-items:center;justify-content:center;">
+              <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="var(--color-border-primary)" stroke-width="1.2"/><line x1="8" y1="4" x2="8" y2="12" stroke="var(--color-border-primary)" stroke-width="1.2"/><line x1="5" y1="6" x2="11" y2="6" stroke="var(--color-border-primary)" stroke-width="1.2"/></svg>
+            </div>
+            <div><p style="font-size:12px;font-weight:500;color:var(--color-text-primary);margin:0;">Cash</p><p style="font-size:11px;color:var(--color-text-secondary);margin:0;">Insert notes / coins</p></div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:16px;">
+        <p style="font-size:11px;color:var(--color-text-secondary);margin:0 0 10px;">Scan QR to pay</p>
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px;">
+          <div style="width:100px;height:100px;border-radius:8px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-tertiary);display:flex;align-items:center;justify-content:center;">
+            <svg width="64" height="64" viewBox="0 0 64 64"><rect x="4" y="4" width="24" height="24" fill="none" stroke="var(--color-text-secondary)" stroke-width="2"/><rect x="10" y="10" width="12" height="12" fill="var(--color-text-secondary)"/><rect x="36" y="4" width="24" height="24" fill="none" stroke="var(--color-text-secondary)" stroke-width="2"/><rect x="42" y="10" width="12" height="12" fill="var(--color-text-secondary)"/><rect x="4" y="36" width="24" height="24" fill="none" stroke="var(--color-text-secondary)" stroke-width="2"/><rect x="10" y="42" width="12" height="12" fill="var(--color-text-secondary)"/><rect x="36" y="36" width="8" height="8" fill="var(--color-text-secondary)"/><rect x="50" y="36" width="8" height="8" fill="var(--color-text-secondary)"/><rect x="36" y="50" width="8" height="8" fill="var(--color-text-secondary)"/><rect x="50" y="50" width="8" height="8" fill="var(--color-text-secondary)"/></svg>
+          </div>
+          <p style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin:0;">₹279.25</p>
+          <p style="font-size:11px;color:var(--color-text-secondary);margin:0;text-align:center;">Open any UPI app and scan</p>
+        </div>
+        <div style="margin-top:10px;padding:10px;background:var(--color-background-success);border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-success);">
+          <p style="font-size:11px;color:var(--color-text-success);margin:0;font-weight:500;">Payment successful</p>
+          <p style="font-size:11px;color:var(--color-text-success);margin:4px 0 0;">Receipt sent to registered mobile</p>
+        </div>
+      </div>
+    </div>
+    <div style="padding:12px 16px;border-top:0.5px solid var(--color-border-tertiary);display:flex;gap:8px;">
+      <button style="flex:1;padding:10px;font-size:13px;border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);cursor:pointer;">Call attendant</button>
+      <button style="flex:2;padding:10px;font-size:13px;font-weight:500;border-radius:var(--border-radius-md);background:var(--color-background-success);color:var(--color-text-success);border:0.5px solid var(--color-border-success);cursor:pointer;">Done — new session →</button>
+    </div>
+  </div>
+</div>

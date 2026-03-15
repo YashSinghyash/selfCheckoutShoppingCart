@@ -1,0 +1,89 @@
+<head>
+    <title>SmartCart — Tamper Alert</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-background-primary: #0D0D0F;
+            --color-background-secondary: #18181A;
+            --color-background-tertiary: #242426;
+            --color-background-info: #0C2A4D;
+            --color-background-success: #11331A;
+            --color-background-danger: #4D1A1A;
+            --color-background-warning: #4D3800;
+
+            --color-text-primary: #E5E5E6;
+            --color-text-secondary: #9A9A9E;
+            --color-text-tertiary: #6B6B70;
+            --color-text-info: #85B7EB;
+            --color-text-success: #97C459;
+            --color-text-danger: #F09595;
+            --color-text-warning: #FFD666;
+
+            --color-border-primary: #3C3C3E;
+            --color-border-secondary: #2A2A2C;
+            --color-border-tertiary: #1F1F21;
+            --color-border-info: #378ADD;
+            --color-border-success: #639922;
+            --color-border-danger: #E24B4A;
+            --color-border-warning: #B28A00;
+
+            --border-radius-sm: 4px;
+            --border-radius-md: 6px;
+            --border-radius-lg: 8px;
+        }
+        body {
+            font-family: 'Roboto Mono', monospace;
+            background-color: var(--color-background-secondary);
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+</head>
+<div style="background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:16px;">
+  <div style="background:var(--color-background-primary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);overflow:hidden;">
+    <div style="background:var(--color-background-danger);padding:12px 16px;border-bottom:0.5px solid var(--color-border-danger);display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:8px;height:8px;border-radius:50%;background:var(--color-text-danger);"></div>
+        <span style="font-size:13px;font-weight:500;color:var(--color-text-danger);">Alert — unrecognized item detected</span>
+      </div>
+      <span style="font-size:11px;padding:3px 8px;border-radius:4px;background:var(--color-background-danger);color:var(--color-text-danger);border:0.5px solid var(--color-border-danger);">Action required</span>
+    </div>
+    <div style="padding:20px 16px;">
+      <div style="background:var(--color-background-danger);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-danger);padding:16px;margin-bottom:16px;">
+        <p style="font-size:14px;font-weight:500;color:var(--color-text-danger);margin:0 0 6px;">Unrecognized item in cart</p>
+        <p style="font-size:12px;color:var(--color-text-danger);margin:0;">Computer vision could not identify the item placed. Weight sensor detected +480g. Please remove the item or call an attendant.</p>
+      </div>
+      <div style="background:var(--color-background-tertiary);border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin-bottom:16px;position:relative;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="4" y="10" width="32" height="22" rx="3" fill="none" stroke="var(--color-border-secondary)" stroke-width="1.5"/><circle cx="20" cy="21" r="7" fill="none" stroke="var(--color-border-secondary)" stroke-width="1.5"/><rect x="13" y="7" width="14" height="5" rx="2" fill="none" stroke="var(--color-border-secondary)" stroke-width="1.5"/></svg>
+        <span style="font-size:12px;color:var(--color-text-tertiary);">Camera feed</span>
+        <div style="position:absolute;top:12px;left:50%;transform:translateX(-50%);border:2px dashed var(--color-text-danger);border-radius:4px;width:70px;height:60px;display:flex;align-items:center;justify-content:center;">
+          <span style="font-size:10px;color:var(--color-text-danger);font-weight:500;">?</span>
+        </div>
+        <div style="position:absolute;bottom:8px;right:8px;font-size:10px;padding:2px 6px;background:var(--color-background-danger);color:var(--color-text-danger);border-radius:3px;">+480g unmatched</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div style="display:flex;gap:8px;">
+          <div style="flex:1;padding:10px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);">
+            <p style="font-size:11px;color:var(--color-text-secondary);margin:0 0 2px;">Weight detected</p>
+            <p style="font-size:16px;font-weight:500;color:var(--color-text-primary);margin:0;">480g</p>
+          </div>
+          <div style="flex:1;padding:10px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);">
+            <p style="font-size:11px;color:var(--color-text-secondary);margin:0 0 2px;">Confidence score</p>
+            <p style="font-size:16px;font-weight:500;color:var(--color-text-danger);margin:0;">12%</p>
+          </div>
+          <div style="flex:1;padding:10px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);">
+            <p style="font-size:11px;color:var(--color-text-secondary);margin:0 0 2px;">Cart items</p>
+            <p style="font-size:16px;font-weight:500;color:var(--color-text-primary);margin:0;">3 + ?</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="padding:12px 16px;border-top:0.5px solid var(--color-border-tertiary);display:flex;gap:8px;">
+      <button style="flex:1;padding:10px;font-size:13px;font-weight:500;border-radius:var(--border-radius-md);background:var(--color-background-danger);color:var(--color-text-danger);border:0.5px solid var(--color-border-danger);cursor:pointer;">Remove item</button>
+      <button style="flex:1;padding:10px;font-size:13px;font-weight:500;border-radius:var(--border-radius-md);background:var(--color-background-warning);color:var(--color-text-warning);border:0.5px solid var(--color-border-warning);cursor:pointer;">Call attendant</button>
+    </div>
+  </div>
+</div>

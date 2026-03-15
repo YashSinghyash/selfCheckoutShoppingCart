@@ -1,0 +1,118 @@
+<head>
+    <title>SmartCart — Cart Review</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-background-primary: #0D0D0F;
+            --color-background-secondary: #18181A;
+            --color-background-tertiary: #242426;
+            --color-background-info: #0C2A4D;
+            --color-background-success: #11331A;
+            --color-background-danger: #4D1A1A;
+            --color-background-warning: #4D3800;
+
+            --color-text-primary: #E5E5E6;
+            --color-text-secondary: #9A9A9E;
+            --color-text-tertiary: #6B6B70;
+            --color-text-info: #85B7EB;
+            --color-text-success: #97C459;
+            --color-text-danger: #F09595;
+            --color-text-warning: #FFD666;
+
+            --color-border-primary: #3C3C3E;
+            --color-border-secondary: #2A2A2C;
+            --color-border-tertiary: #1F1F21;
+            --color-border-info: #378ADD;
+            --color-border-success: #639922;
+            --color-border-danger: #E24B4A;
+            --color-border-warning: #B28A00;
+
+            --border-radius-sm: 4px;
+            --border-radius-md: 6px;
+            --border-radius-lg: 8px;
+        }
+        body {
+            font-family: 'Roboto Mono', monospace;
+            background-color: var(--color-background-secondary);
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+</head>
+<div style="background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:16px;">
+  <div style="background:var(--color-background-primary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);overflow:hidden;">
+    <div style="background:var(--color-background-secondary);padding:12px 16px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between;">
+      <span style="font-size:13px;font-weight:500;color:var(--color-text-primary);">Review your cart</span>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <div style="width:20px;height:4px;border-radius:2px;background:var(--color-border-info);"></div>
+        <div style="width:20px;height:4px;border-radius:2px;background:var(--color-border-info);"></div>
+        <div style="width:20px;height:4px;border-radius:2px;background:var(--color-border-secondary);"></div>
+        <span style="font-size:11px;color:var(--color-text-secondary);margin-left:4px;">Step 2 of 3</span>
+      </div>
+    </div>
+    <div style="padding:16px;">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;">
+        <thead>
+          <tr style="border-bottom:0.5px solid var(--color-border-tertiary);">
+            <td style="padding:6px 8px;color:var(--color-text-secondary);font-size:11px;width:40%;">Item</td>
+            <td style="padding:6px 8px;color:var(--color-text-secondary);font-size:11px;width:20%;text-align:center;">Qty</td>
+            <td style="padding:6px 8px;color:var(--color-text-secondary);font-size:11px;width:20%;text-align:center;">Weight</td>
+            <td style="padding:6px 8px;color:var(--color-text-secondary);font-size:11px;width:20%;text-align:right;">Price</td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:0.5px solid var(--color-border-tertiary);">
+            <td style="padding:10px 8px;color:var(--color-text-primary);font-weight:500;">Amul Milk 1L</td>
+            <td style="padding:10px 8px;text-align:center;">
+              <div style="display:flex;align-items:center;justify-content:center;gap:6px;">
+                <button style="width:22px;height:22px;border-radius:4px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);font-size:14px;cursor:pointer;color:var(--color-text-primary);line-height:1;">-</button>
+                <span style="color:var(--color-text-primary);">1</span>
+                <button style="width:22px;height:22px;border-radius:4px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);font-size:14px;cursor:pointer;color:var(--color-text-primary);line-height:1;">+</button>
+              </div>
+            </td>
+            <td style="padding:10px 8px;text-align:center;color:var(--color-text-secondary);font-size:12px;">1.02 kg</td>
+            <td style="padding:10px 8px;text-align:right;font-weight:500;color:var(--color-text-primary);">₹62</td>
+          </tr>
+          <tr style="border-bottom:0.5px solid var(--color-border-tertiary);">
+            <td style="padding:10px 8px;color:var(--color-text-primary);font-weight:500;">Brown Bread 400g</td>
+            <td style="padding:10px 8px;text-align:center;">
+              <div style="display:flex;align-items:center;justify-content:center;gap:6px;">
+                <button style="width:22px;height:22px;border-radius:4px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);font-size:14px;cursor:pointer;color:var(--color-text-primary);line-height:1;">-</button>
+                <span style="color:var(--color-text-primary);">1</span>
+                <button style="width:22px;height:22px;border-radius:4px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);font-size:14px;cursor:pointer;color:var(--color-text-primary);line-height:1;">+</button>
+              </div>
+            </td>
+            <td style="padding:10px 8px;text-align:center;color:var(--color-text-secondary);font-size:12px;">410g</td>
+            <td style="padding:10px 8px;text-align:right;font-weight:500;color:var(--color-text-primary);">₹45</td>
+          </tr>
+          <tr style="border-bottom:0.5px solid var(--color-border-tertiary);">
+            <td style="padding:10px 8px;color:var(--color-text-primary);font-weight:500;">Organic Eggs 6pk</td>
+            <td style="padding:10px 8px;text-align:center;">
+              <div style="display:flex;align-items:center;justify-content:center;gap:6px;">
+                <button style="width:22px;height:22px;border-radius:4px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);font-size:14px;cursor:pointer;color:var(--color-text-primary);line-height:1;">-</button>
+                <span style="color:var(--color-text-primary);">2</span>
+                <button style="width:22px;height:22px;border-radius:4px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);font-size:14px;cursor:pointer;color:var(--color-text-primary);line-height:1;">+</button>
+              </div>
+            </td>
+            <td style="padding:10px 8px;text-align:center;color:var(--color-text-secondary);font-size:12px;">624g</td>
+            <td style="padding:10px 8px;text-align:right;font-weight:500;color:var(--color-text-primary);">₹178</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top:14px;padding:12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;color:var(--color-text-secondary);">Subtotal (4 items)</span><span style="font-size:12px;color:var(--color-text-primary);">₹285</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;color:var(--color-text-secondary);">GST (5%)</span><span style="font-size:12px;color:var(--color-text-primary);">₹14.25</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;color:var(--color-text-success);">Member discount</span><span style="font-size:12px;color:var(--color-text-success);">-₹20</span></div>
+        <div style="height:0.5px;background:var(--color-border-tertiary);margin:8px 0;"></div>
+        <div style="display:flex;justify-content:space-between;"><span style="font-size:14px;font-weight:500;color:var(--color-text-primary);">Total</span><span style="font-size:16px;font-weight:500;color:var(--color-text-primary);">₹279.25</span></div>
+      </div>
+    </div>
+    <div style="padding:12px 16px;border-top:0.5px solid var(--color-border-tertiary);display:flex;gap:8px;">
+      <button style="flex:1;padding:10px;font-size:13px;border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);cursor:pointer;">← Back</button>
+      <button style="flex:2;padding:10px;font-size:13px;font-weight:500;border-radius:var(--border-radius-md);background:var(--color-background-success);color:var(--color-text-success);border:0.5px solid var(--color-border-success);cursor:pointer;">Confirm & pay →</button>
+    </div>
+  </div>
+</div>
